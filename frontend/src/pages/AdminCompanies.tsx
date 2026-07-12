@@ -129,7 +129,7 @@ function PlatformTab() {
     const [systemEmailConfig, setSystemEmailConfig] = useState({
         SYSTEM_EMAIL_ENABLED: false,
         SYSTEM_EMAIL_FROM_ADDRESS: '',
-        SYSTEM_EMAIL_FROM_NAME: 'demo演示版本',
+        SYSTEM_EMAIL_FROM_NAME: 'Mosaic',
         SYSTEM_SMTP_HOST: '',
         SYSTEM_SMTP_PORT: 465,
         SYSTEM_SMTP_USERNAME: '',
@@ -190,7 +190,7 @@ function PlatformTab() {
                             ? !!d.value.SYSTEM_EMAIL_ENABLED
                             : !!(d.value.SYSTEM_EMAIL_FROM_ADDRESS && d.value.SYSTEM_SMTP_HOST),
                         SYSTEM_EMAIL_FROM_ADDRESS: d.value.SYSTEM_EMAIL_FROM_ADDRESS || '',
-                        SYSTEM_EMAIL_FROM_NAME: d.value.SYSTEM_EMAIL_FROM_NAME || 'demo演示版本',
+                        SYSTEM_EMAIL_FROM_NAME: d.value.SYSTEM_EMAIL_FROM_NAME || 'Mosaic',
                         SYSTEM_SMTP_HOST: d.value.SYSTEM_SMTP_HOST || '',
                         SYSTEM_SMTP_PORT: d.value.SYSTEM_SMTP_PORT || 465,
                         SYSTEM_SMTP_USERNAME: d.value.SYSTEM_SMTP_USERNAME || '',
@@ -676,7 +676,7 @@ function PlatformTab() {
                             className="form-input"
                             value={systemEmailConfig.SYSTEM_EMAIL_FROM_NAME}
                             onChange={e => setSystemEmailConfig({ ...systemEmailConfig, SYSTEM_EMAIL_FROM_NAME: e.target.value })}
-                            placeholder="demo演示版本"
+                            placeholder="Mosaic"
                             style={{ fontSize: '13px' }}
                         />
                     </div>

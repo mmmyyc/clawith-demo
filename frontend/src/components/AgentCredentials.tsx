@@ -4,7 +4,7 @@
  * Allows managing stored platform session cookies for specific platforms.
  * Cookies are automatically injected into new AgentBay browser sessions via CDP.
  *
- * Linear-style design with card-based credential list and modal editor.
+ * minimal operational design with card-based credential list and modal editor.
  */
 
 import { useCallback, useEffect, useState } from 'react';

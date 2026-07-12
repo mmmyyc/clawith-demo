@@ -234,30 +234,30 @@ export default function AgentCreate() {
     const selectedModel = models.find((m: any) => m.id === form.primary_model_id);
     const activeSteps = agentType === 'openclaw' ? OPENCLAW_STEPS : STEPS;
 
-    // If OpenClaw agent just created, show success page with API key
+    // If external agent just created, show success page with API key
     if (createdApiKey && createMutation.data) {
         const agent = createMutation.data;
         return (
             <div>
                 <div className="page-header">
-                    <h1 className="page-title">{t('openclaw.created', 'OpenClaw Agent Created')}</h1>
+                    <h1 className="page-title">{t('openclaw.created', 'External Agent Created')}</h1>
                 </div>
                 <div className="card" style={{ maxWidth: '640px' }}>
                     <div style={{ textAlign: 'center', padding: '20px 0' }}>
                         <div style={{ fontSize: '32px', marginBottom: '12px' }}>&#x2713;</div>
                         <h3 style={{ fontWeight: 600, marginBottom: '8px' }}>{agent.name}</h3>
                         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '24px' }}>
-                            {t('openclaw.createdDesc2', 'Your OpenClaw agent has been registered. Copy the instruction below and send it to your OpenClaw agent to complete the setup.')}
+                            {t('openclaw.createdDesc2', 'Your external agent has been registered. Copy the instruction below and send it to your external agent to complete the setup.')}
                         </p>
                     </div>
 
-                    {/* Setup Instruction — single block to send to OpenClaw */}
+                    {/* Setup Instruction — single block to send to External Runtime */}
                     <div style={{ marginBottom: '20px' }}>
                         <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px', color: 'var(--text-secondary)' }}>
                             {t('openclaw.setupInstruction', 'Setup Instruction')}
                         </label>
                         <p style={{ fontSize: '12px', color: 'var(--text-tertiary)', marginBottom: '8px' }}>
-                            {t('openclaw.setupInstructionDesc', 'Copy and send this to your OpenClaw agent. It will configure itself automatically.')}
+                            {t('openclaw.setupInstructionDesc', 'Copy and send this to your external agent. It will configure itself automatically.')}
                         </p>
                         <div style={{ position: 'relative' }}>
                             <pre style={{
@@ -389,13 +389,13 @@ For humans, the message is delivered via their available channel (e.g. Feishu).`
                     background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', fontWeight: 600,
                     letterSpacing: '0.5px',
                 }}>Lab</span>
-                <div style={{ fontWeight: 600, fontSize: '14px', marginBottom: '4px' }}>{t('openclaw.openclawTitle', 'Link OpenClaw')}</div>
-                <div style={{ fontSize: '12px', color: 'var(--text-tertiary)' }}>{t('openclaw.openclawDesc', 'Connect your existing OpenClaw agent')}</div>
+                <div style={{ fontWeight: 600, fontSize: '14px', marginBottom: '4px' }}>{t('openclaw.openclawTitle', 'Link External Runtime')}</div>
+                <div style={{ fontSize: '12px', color: 'var(--text-tertiary)' }}>{t('openclaw.openclawDesc', 'Connect your existing external agent')}</div>
             </div>
         </div>
     );
 
-    // ── OpenClaw mode: completely separate page ──
+    // ── External Runtime mode: completely separate page ──
     if (agentType === 'openclaw') {
         return (
             <div>
@@ -413,21 +413,21 @@ For humans, the message is delivered via their available channel (e.g. Feishu).`
 
                 <div className="card" style={{ maxWidth: '640px' }}>
                     <h3 style={{ marginBottom: '6px', fontWeight: 600, fontSize: '15px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        {t('openclaw.basicTitle', 'Link OpenClaw Agent')}
+                        {t('openclaw.basicTitle', 'Link External Agent')}
                         <span style={{
                             fontSize: '10px', padding: '2px 6px', borderRadius: '4px',
                             background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', fontWeight: 600,
                         }}>Lab</span>
                     </h3>
                     <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '20px' }}>
-                        {t('openclaw.basicDesc', 'Give your OpenClaw agent a name and description. The LLM model, personality, and skills are configured on your OpenClaw instance.')}
+                        {t('openclaw.basicDesc', 'Give your external agent a name and description. The LLM model, personality, and skills are configured on your external runtime.')}
                     </p>
 
                     <div className="form-group">
                         <label className="form-label">{t('agent.fields.name')} *</label>
                         <input className={`form-input${fieldErrors.name ? ' input-error' : ''}`} value={form.name}
                             onChange={(e) => { setForm({ ...form, name: e.target.value }); clearFieldError('name'); }}
-                            placeholder={t('openclaw.namePlaceholder', 'e.g. My OpenClaw Bot')} autoFocus />
+                            placeholder={t('openclaw.namePlaceholder', 'e.g. My External Runtime Bot')} autoFocus />
                         {fieldErrors.name && <div style={{ color: 'var(--error)', fontSize: '12px', marginTop: '4px' }}>{fieldErrors.name}</div>}
                     </div>
                     <div className="form-group">

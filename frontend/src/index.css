@@ -1,30 +1,29 @@
 /* ═══════════════════════════════════════════════════════
-   Clawith — Design System (Linear-inspired Dark Theme)
+   Mosaic — Operational Workspace Design System
    ═══════════════════════════════════════════════════════ */
 
 :root,
 [data-theme="dark"] {
-  /* Colors — Dark Theme (Linear-style) */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111119;
-  --bg-tertiary: #18181f;
-  --bg-elevated: #1c1c26;
-  --bg-hover: #22222e;
-  --bg-active: #2a2a3a;
+  --bg-primary: #111816;
+  --bg-secondary: #17201d;
+  --bg-tertiary: #202b27;
+  --bg-elevated: #25312d;
+  --bg-hover: #2b3934;
+  --bg-active: #34463f;
 
-  --border-default: #26263a;
-  --border-subtle: #1e1e30;
-  --border-strong: #35354a;
+  --border-default: #34443e;
+  --border-subtle: #283630;
+  --border-strong: #486057;
 
-  --text-primary: #e1e1e8;
-  --text-secondary: #8b8b9e;
-  --text-tertiary: #5c5c70;
-  --text-inverse: #0a0a0f;
+  --text-primary: #f2f7f4;
+  --text-secondary: #a7b8b1;
+  --text-tertiary: #74877f;
+  --text-inverse: #102019;
 
-  --accent-primary: #e1e1e8;
-  --accent-hover: #ffffff;
-  --accent-subtle: rgba(225, 225, 232, 0.08);
-  --accent-text: #c0c0cc;
+  --accent-primary: #4fd1a1;
+  --accent-hover: #76e0b9;
+  --accent-subtle: rgba(79, 209, 161, 0.13);
+  --accent-text: #68dbb0;
 
   --segment-active-bg: var(--accent-primary);
   --segment-active-text: var(--text-inverse);
@@ -61,7 +60,7 @@
   --space-12: 48px;
 
   /* Typography */
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family: 'Avenir Next', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   --text-xs: 11px;
@@ -218,26 +217,26 @@
 }
 
 [data-theme="light"] {
-  --bg-primary: #f8f8f7;
-  --bg-secondary: #f5f5f3;
-  --bg-tertiary: #efefec;
-  --bg-elevated: #fffefd;
-  --bg-hover: #ededeb;
-  --bg-active: #e2e2dd;
+  --bg-primary: #f3f6f4;
+  --bg-secondary: #e8efeb;
+  --bg-tertiary: #dde8e2;
+  --bg-elevated: #ffffff;
+  --bg-hover: #dce9e3;
+  --bg-active: #cfe0d8;
 
-  --border-default: #d5d4cd;
-  --border-subtle: #e3e2dc;
-  --border-strong: #c3c1b9;
+  --border-default: #c8d5cf;
+  --border-subtle: #dce5e0;
+  --border-strong: #aabdb4;
 
-  --text-primary: #1a1a22;
-  --text-secondary: #6b6b80;
-  --text-tertiary: #9898a8;
+  --text-primary: #183029;
+  --text-secondary: #536a61;
+  --text-tertiary: #84958d;
   --text-inverse: #ffffff;
 
-  --accent-primary: #3a3a42;
-  --accent-hover: #28282e;
-  --accent-subtle: rgba(58, 58, 66, 0.08);
-  --accent-text: #3a3a42;
+  --accent-primary: #087f5b;
+  --accent-hover: #066a4c;
+  --accent-subtle: rgba(8, 127, 91, 0.11);
+  --accent-text: #087f5b;
 
   --segment-active-bg: var(--bg-elevated);
   --segment-active-text: var(--text-primary);
@@ -391,6 +390,7 @@ select:focus {
 .sidebar {
   width: var(--sidebar-width);
   background: var(--bg-secondary);
+  box-shadow: 10px 0 30px rgba(20, 48, 39, 0.035);
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -1198,6 +1198,7 @@ select:focus {
 .sidebar-item.active {
   background: var(--accent-subtle);
   color: var(--accent-text);
+  box-shadow: inset 3px 0 0 var(--accent-primary);
 }
 
 .sidebar-item-icon {

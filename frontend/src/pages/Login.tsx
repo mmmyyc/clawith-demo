@@ -9,7 +9,7 @@ import {
     IconArrowRight,
     IconCheck,
 } from '@tabler/icons-react';
-import { AtlasFrame, OriginPlate } from '../components/atlas';
+import { AtlasFrame } from '../components/atlas';
 
 export default function Login() {
     const { t, i18n } = useTranslation();
@@ -404,16 +404,44 @@ export default function Login() {
     return (
         <AtlasFrame onToggleLang={toggleLang}>
             <div className="atlas-screen-split atlas-login-split">
-                {/* ── Left: Hero with compass ── */}
+                {/* Left: an operational snapshot of the workspace */}
                 <div className="atlas-screen-plate atlas-login-hero">
-                    <div className="atlas-login-compass">
-                        <OriginPlate size={620} />
+                    <div className="login-ops-board" aria-hidden="true">
+                        <div className="login-ops-topline">
+                            <span>LIVE WORKSPACE</span>
+                            <span className="login-ops-status">6 ACTIVE</span>
+                        </div>
+                        <div className="login-ops-metric">
+                            <strong>24</strong>
+                            <span>work items coordinated today</span>
+                        </div>
+                        <div className="login-ops-lanes">
+                            <div className="login-ops-lane">
+                                <span className="login-ops-lane-label">RESEARCH</span>
+                                <i style={{ width: '78%' }} />
+                                <b>08</b>
+                            </div>
+                            <div className="login-ops-lane">
+                                <span className="login-ops-lane-label">CONTENT</span>
+                                <i style={{ width: '58%' }} />
+                                <b>06</b>
+                            </div>
+                            <div className="login-ops-lane">
+                                <span className="login-ops-lane-label">ANALYSIS</span>
+                                <i style={{ width: '90%' }} />
+                                <b>10</b>
+                            </div>
+                        </div>
+                        <div className="login-ops-activity">
+                            <span className="login-ops-pulse" />
+                            Agents are exchanging context and completing queued work
+                        </div>
                     </div>
                     <div className="atlas-login-welcome">
                         <h1 className="atlas-h1">
                             {isZh
-                                ? '欢迎，创始人。'
-                                : `${t('login.hero.welcome')} ${t('login.hero.founder')}.`}
+                                ? '把协作变成清晰的工作流。'
+                                : 'Turn collaboration into a clear workflow.'}
                         </h1>
                         <p className="atlas-body atlas-body--muted">{t('login.hero.description')}</p>
                     </div>
@@ -589,11 +617,7 @@ export default function Login() {
                                 </div>
                             )}
 
-                            {!oauthLoading && oauthProviders.length === 0 && oauthError && (
-                                <div style={{ textAlign: 'center', color: 'var(--text-tertiary)', fontSize: '12px' }}>
-                                    {oauthError}
-                                </div>
-                            )}
+                            {/* Password login remains available when optional OAuth providers cannot load. */}
 
                             {!oauthLoading && oauthProviders.length > 0 && (
                                 <div style={{

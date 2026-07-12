@@ -436,8 +436,8 @@ function CustomCard({ onClick }: { onClick: () => void }) {
                 <IconWorld size={13} stroke={1.5} style={{ flexShrink: 0 }} />
                 <span>
                     {t('talentMarket.externalAgentHint', isChinese
-                        ? '支持 Native、OpenClaw 等外部 Agent'
-                        : 'Supports native, OpenClaw, and external agents')}
+                        ? '支持 平台托管与外部 Agent'
+                        : 'Supports platform-hosted and external agents')}
                 </span>
             </div>
             <button

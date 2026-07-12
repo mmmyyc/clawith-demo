@@ -5058,7 +5058,7 @@ export default function AgentDetailPage() {
                                                     <span style={{
                                                         fontSize: '10px', padding: '2px 6px', borderRadius: '4px',
                                                         background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', fontWeight: 600,
-                                                    }}>OpenClaw</span>
+                                                    }}>External</span>
                                                     Lab
                                                 </span>
                                             </div>

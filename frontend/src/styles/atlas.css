@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   Atlas — Paper / Night design system
+   Mosaic — bright operational onboarding system
    Used only by the 4 onboarding screens. All tokens scoped
    to .atlas-page so the rest of the app is unaffected.
    ═══════════════════════════════════════════════════════ */
@@ -7,17 +7,17 @@
 /* ─── Tokens ──────────────────────────────────────────── */
 .atlas-page {
   /* Paper Atlas defaults (light theme) */
-  --bg: #F4F1EB;
+  --bg: #EAF2EE;
   --bg-card: #FFFFFF;
-  --ink: #1A1814;
-  --ink-soft: #3C3933;
-  --muted: #8A8478;
-  --hairline: #ECE9E2;
-  --grid: rgba(26, 24, 20, 0.05);
-  --star: rgba(26, 24, 20, 0.32);
+  --ink: #17352C;
+  --ink-soft: #39574D;
+  --muted: #71877E;
+  --hairline: #CAD9D2;
+  --grid: rgba(8, 127, 91, 0.07);
+  --star: rgba(8, 127, 91, 0.28);
 
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans:  'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-sans:  'Avenir Next', 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono:  'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   position: relative;
@@ -53,14 +53,14 @@
 }
 
 [data-theme="dark"] .atlas-page {
-  --bg: #0E0F14;
-  --bg-card: #000000;
-  --ink: #ECE9E2;
-  --ink-soft: #C7C3B9;
-  --muted: #6C6A65;
-  --hairline: rgba(236, 233, 226, 0.12);
-  --grid: rgba(236, 233, 226, 0.04);
-  --star: rgba(236, 233, 226, 0.36);
+  --bg: #111B17;
+  --bg-card: #18251F;
+  --ink: #EFF8F3;
+  --ink-soft: #BED2C9;
+  --muted: #7F978D;
+  --hairline: rgba(190, 210, 201, 0.16);
+  --grid: rgba(79, 209, 161, 0.05);
+  --star: rgba(79, 209, 161, 0.3);
 }
 
 /* ─── Page chrome (AtlasFrame) ───────────────────────── */
@@ -641,10 +641,57 @@
 .atlas-login-hero {
   position: relative;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   padding: 90px 64px 64px 64px;
   align-items: stretch;
 }
+
+.login-ops-board {
+  width: min(100%, 720px);
+  min-height: 390px;
+  padding: 34px;
+  margin-bottom: 48px;
+  background: #17352c;
+  color: #f3fbf7;
+  border-radius: 6px;
+  box-shadow: 18px 18px 0 #f06f52;
+}
+
+.login-ops-topline,
+.login-ops-activity,
+.login-ops-lane {
+  display: flex;
+  align-items: center;
+}
+
+.login-ops-topline {
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #a9c5b9;
+}
+
+.login-ops-status { color: #62deb0; }
+
+.login-ops-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 48px 0 34px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.login-ops-metric strong { font-size: 72px; line-height: 0.9; font-weight: 650; }
+.login-ops-metric span { max-width: 170px; color: #a9c5b9; line-height: 1.4; }
+
+.login-ops-lanes { padding: 26px 0; display: grid; gap: 18px; }
+.login-ops-lane { gap: 16px; font-family: var(--font-mono); font-size: 11px; }
+.login-ops-lane-label { width: 76px; color: #a9c5b9; }
+.login-ops-lane i { height: 8px; max-width: calc(100% - 130px); background: #4fd1a1; border-radius: 1px; }
+.login-ops-lane b { margin-left: auto; font-weight: 500; }
+.login-ops-activity { gap: 10px; color: #a9c5b9; font-size: 12px; }
+.login-ops-pulse { width: 8px; height: 8px; border-radius: 50%; background: #f06f52; box-shadow: 0 0 0 5px rgba(240,111,82,0.14); }
 
 .atlas-login-compass {
   flex: 1;
@@ -661,7 +708,7 @@
   gap: 8px;
   max-width: 520px;
   margin-top: 0;
-  margin-left: 80px;
+  margin-left: 0;
 }
 
 .atlas-login-welcome .atlas-mono {
@@ -679,6 +726,7 @@
 
 .atlas-login-form-pane {
   border-left: 1px solid var(--hairline);
+  background: var(--bg-card);
   padding: 110px 64px;
 }
 
@@ -694,7 +742,7 @@
 
 .atlas-page .login-form-title {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 650;
   font-size: 36px;
   line-height: 1.15;
   letter-spacing: 0;
@@ -728,12 +776,11 @@
 .atlas-page .login-field input[type='email'],
 .atlas-page .login-field input[type='password'],
 .atlas-page .login-field select {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--hairline);
-  border-radius: 0;
-  height: 44px;
-  padding: 4px 0;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  height: 46px;
+  padding: 4px 12px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -758,15 +805,15 @@
   gap: 10px;
   height: 52px;
   padding: 0 28px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: #087f5b;
+  color: #ffffff;
+  border: 1px solid #087f5b;
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
   white-space: nowrap;
   box-shadow: none;
