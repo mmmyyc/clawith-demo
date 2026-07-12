@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">demo演示版本</title>
+  <defs>
+    <linearGradient id="background" x1="72" y1="48" x2="440" y2="464" gradientUnits="userSpaceOnUse"><stop stop-color="#7C5CFC"/><stop offset="1" stop-color="#1D9BF0"/></linearGradient>
+    <linearGradient id="highlight" x1="150" y1="118" x2="365" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF" stop-opacity=".96"/><stop offset="1" stop-color="#DDEBFF" stop-opacity=".78"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#background)"/>
+  <path d="M158 116h106c91 0 151 56 151 140s-60 140-151 140H158V116Zm98 70h-22v140h22c50 0 82-27 82-70s-32-70-82-70Z" fill="url(#highlight)"/>
+  <circle cx="376" cy="130" r="22" fill="#FFF" fill-opacity=".85"/>
+</svg>
